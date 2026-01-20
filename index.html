@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#5b2c91">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="المخزن">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="description" content="تطبيق إدارة المخزون - Almakhzan Inventory Management">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogItin2YTZhdiu2LLZhiAtIEFsbWFraHphbiIsCiAgInNob3J0X25hbWUiOiAi2KfZhNmF2K7YstmGIiwKICAiZGVzY3JpcHRpb24iOiAi2KrYt9io2YrZgiDYpdiv2KfYsdipINin2YTZhdiu2LLZiNmGIiwKICAic3RhcnRfdXJsIjogIi4iLAogICJkaXNwbGF5IjogInN0YW5kYWxvbmUiLAogICJiYWNrZ3JvdW5kX2NvbG9yIjogIiM1YjJjOTEiLAogICJ0aGVtZV9jb2xvciI6ICIjNWIyYzkxIiwKICAib3JpZW50YXRpb24iOiAicG9ydHJhaXQiLAogICJpY29ucyI6IFsKICAgIHsKICAgICAgInNyYyI6ICJkYXRhOmltYWdlL3N2Zyt4bWw7YmFzZTY0LFBITjJaeUI0Yld4dWN6MGlhSFIwY0RvdkwzZDNkeTUzTXk1dmNtY3ZNakF3TUM5emRtY2lJSFpwWlhkQ2IzZzlJakFnTUNBeE9USWdNVGt5SWo0OGNtVmpkQ0IzYVdSMGFEMGlNVGt5SWlCb1pXbG5hSFE5SWpFNU1pSWdjbmc5SWpNMklpQm1hV3hzUFNJalUyVXhOVFEzSWk4K1BIUmxlSFFnZUQwaU9UWWlJSGs5SWpFd09DSWdabTl1ZEMxbVlXMXBiSGs5SWtGeWFXRnNJaUJtYjI1MExYTnBlbVU5SWpFd01DSWdabWxzYkQwaWQyaHBkR1VpSUhSbGVIUXRZVzVqYUc5eVBTSnRhV1JrYkdVaVBuOHdQQzkwWlhoMFBqd3ZjM1puUGc9PSIsCiAgICAgICJzaXplcyI6ICIxOTJ4MTkyIiwKICAgICAgInR5cGUiOiAiaW1hZ2Uvc3ZnK3htbCIsCiAgICAgICJwdXJwb3NlIjogImFueSBtYXNrYWJsZSIKICAgIH0KICBdCn0=">
+    
+    <!-- Apple Touch Icon -->
+    <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIj48cmVjdCB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgcng9IjM2IiBmaWxsPSIjNWIyYzkxIi8+PHRleHQgeD0iOTYiIHk9IjEwOCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjEwMCIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPvCfk6Y8L3RleHQ+PC9zdmc+">
+    
+    <title>المخزن - Almakhzan</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Cairo', sans-serif; }
+        .purple-gradient { background: linear-gradient(135deg, #5b2c91 0%, #7c3aed 100%); }
+        .glass-card { background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); }
+        .btn-primary { 
+            background: white; 
+            color: #5b2c91; 
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover { 
+            transform: translateY(-2px); 
+            box-shadow: 0 10px 25px rgba(91,44,145,0.3);
+        }
+        .fade-in { animation: fadeIn 0.4s ease-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .table-row:nth-child(odd) { background: #ede9fe; }
+        .table-row:nth-child(even) { background: white; }
+        .modal-overlay {
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(4px);
+        }
+        input, select {
+            direction: rtl;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #5b2c91; border-radius: 4px; }
+        
+        /* PWA Install Banner */
+        .install-banner {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(135deg, #1e1e1e 0%, #2d2d2d 100%);
+            padding: 16px;
+            z-index: 1000;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+        .install-banner.show { transform: translateY(0); }
+        
+        /* Splash Screen */
+        .splash-screen {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(135deg, #5b2c91 0%, #7c3aed 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+        .splash-screen.hide {
+            opacity: 0;
+            pointer-events: none;
+        }
+        .splash-logo {
+            font-size: 80px;
+            animation: bounce 1s infinite;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        /* Pull to refresh indicator */
+        .pull-indicator {
+            position: fixed;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%) translateY(-100%);
+            background: white;
+            padding: 8px 16px;
+            border-radius: 0 0 12px 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            z-index: 100;
+            transition: transform 0.3s ease;
+        }
+        .pull-indicator.show { transform: translateX(-50%) translateY(0); }
+        
+        /* Bottom Navigation for Mobile */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            padding: 8px 0;
+            padding-bottom: env(safe-area-inset-bottom, 8px);
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.15);
+            z-index: 50;
+            display: none;
+        }
+        @media (max-width: 768px) {
+            .bottom-nav { display: flex; }
+            .top-nav { display: none !important; }
+            .main-content { padding-bottom: 80px !important; }
+        }
+        
+        /* Offline indicator */
+        .offline-banner {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: #ef4444;
+            color: white;
+            text-align: center;
+            padding: 8px;
+            z-index: 1000;
+            transform: translateY(-100%);
+            transition: transform 0.3s ease;
+        }
+        .offline-banner.show { transform: translateY(0); }
+        
+        /* Touch feedback */
+        .touch-feedback {
+            transition: transform 0.1s ease, opacity 0.1s ease;
+        }
+        .touch-feedback:active {
+            transform: scale(0.95);
+            opacity: 0.8;
+        }
+        
+        /* Safe area padding for notched phones */
+        .safe-area-top { padding-top: env(safe-area-inset-top, 0); }
+        .safe-area-bottom { padding-bottom: env(safe-area-inset-bottom, 0); }
+    </style>
+</head>
+<body class="min-h-screen purple-gradient">
+    <!-- Splash Screen -->
+    <div id="splash" class="splash-screen">
+        <div class="splash-logo">📦</div>
+        <h1 class="text-3xl font-bold text-white mt-4">المخزن</h1>
+        <p class="text-white/70 mt-2">جاري التحميل...</p>
+    </div>
+    
+    <!-- Offline Banner -->
+    <div id="offline-banner" class="offline-banner">
+        ⚠️ أنت غير متصل بالإنترنت - البيانات محفوظة محلياً
+    </div>
+    
+    <!-- Pull to Refresh Indicator -->
+    <div id="pull-indicator" class="pull-indicator">
+        🔄 اسحب للتحديث
+    </div>
+    
+    <!-- Install PWA Banner -->
+    <div id="install-banner" class="install-banner">
+        <div class="flex items-center justify-between max-w-lg mx-auto">
+            <div class="flex items-center gap-3">
+                <span class="text-3xl">📦</span>
+                <div>
+                    <p class="text-white font-bold">تثبيت التطبيق</p>
+                    <p class="text-white/70 text-sm">أضف المخزن لشاشتك الرئيسية</p>
+                </div>
+            </div>
+            <div class="flex gap-2">
+                <button onclick="installPWA()" class="px-4 py-2 bg-purple-600 text-white rounded-lg font-bold touch-feedback">
+                    تثبيت
+                </button>
+                <button onclick="dismissInstall()" class="px-3 py-2 text-white/70 touch-feedback">
+                    ✕
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="app"></div>
+
+    <script>
+        // ==================== Data Management ====================
+        const DATA_KEY = 'almakhzan_data';
+        const DEFAULT_USERNAME = 'omar yasser';
+        const DEFAULT_PASSWORD = '334541';
+        const DEFAULT_EMAIL = 'admin@example.com';
+
+        function makeDefaultData() {
+            return {
+                users: {
+                    [DEFAULT_USERNAME]: {
+                        password: DEFAULT_PASSWORD,
+                        email: DEFAULT_EMAIL,
+                        role: 'admin'
+                    }
+                },
+                inventory: {},
+                log: []
+            };
+        }
+
+        function loadData() {
+            try {
+                const stored = localStorage.getItem(DATA_KEY);
+                if (stored) {
+                    const d = JSON.parse(stored);
+                    if (!d.users || typeof d.users !== 'object') d.users = {};
+                    if (!d.inventory || typeof d.inventory !== 'object') d.inventory = {};
+                    if (!d.log || !Array.isArray(d.log)) d.log = [];
+                    if (!d.users[DEFAULT_USERNAME]) {
+                        d.users[DEFAULT_USERNAME] = { password: DEFAULT_PASSWORD, email: DEFAULT_EMAIL, role: 'admin' };
+                    }
+                    return d;
+                }
+            } catch (e) {
+                console.error('Error loading data:', e);
+            }
+            return makeDefaultData();
+        }
+
+        function saveData(data) {
+            localStorage.setItem(DATA_KEY, JSON.stringify(data));
+        }
+
+        // ==================== App State ====================
+        let appData = loadData();
+        let currentUser = null;
+        let currentView = 'inventory';
+
+        // ==================== Render Functions ====================
+        const app = document.getElementById('app');
+
+        function render() {
+            if (!currentUser) {
+                renderLoginScreen();
+            } else {
+                renderMainScreen();
+            }
+        }
+
+        function renderLoginScreen() {
+            app.innerHTML = `
+                <div class="min-h-screen flex items-center justify-center p-4 fade-in">
+                    <div class="glass-card rounded-3xl shadow-2xl p-8 w-full max-w-md">
+                        <div class="text-center mb-8">
+                            <div class="w-24 h-24 bg-gradient-to-br from-purple-600 to-purple-800 rounded-full mx-auto flex items-center justify-center mb-4 shadow-lg">
+                                <span class="text-5xl">📦</span>
+                            </div>
+                            <h1 class="text-3xl font-bold text-purple-800">المخزن</h1>
+                            <p class="text-gray-600 mt-2">🔐 تسجيل الدخول</p>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">اسم المستخدم</label>
+                                <input type="text" id="login-username" 
+                                    class="w-full px-4 py-3 rounded-xl border-2 border-purple-200 focus:border-purple-500 focus:outline-none transition"
+                                    placeholder="أدخل اسم المستخدم">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">كلمة السر</label>
+                                <input type="password" id="login-password" 
+                                    class="w-full px-4 py-3 rounded-xl border-2 border-purple-200 focus:border-purple-500 focus:outline-none transition"
+                                    placeholder="أدخل كلمة السر">
+                            </div>
+                            <button onclick="performLogin()" 
+                                class="w-full py-3 bg-purple-700 text-white rounded-xl font-bold text-lg hover:bg-purple-800 transition shadow-lg touch-feedback">
+                                دخول
+                            </button>
+                            
+                            <!-- iOS Install Instructions -->
+                            <div id="ios-install" class="hidden mt-6 p-4 bg-purple-50 rounded-xl text-center">
+                                <p class="text-purple-800 font-semibold text-sm">📱 لتثبيت التطبيق على iPhone:</p>
+                                <p class="text-purple-600 text-xs mt-2">
+                                    اضغط على <span class="inline-block">⎙</span> ثم "إضافة إلى الشاشة الرئيسية"
+                                </p>
+                            </div>
+                        </div>
+                        
+
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('login-password').addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') performLogin();
+            });
+            
+            // Show iOS install instructions if on iOS and not in standalone mode
+            const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+            const isStandalone = window.matchMedia('(display-mode: standalone)').matches;
+            if (isIOS && !isStandalone) {
+                document.getElementById('ios-install').classList.remove('hidden');
+            }
+        }
+
+        function performLogin() {
+            const username = document.getElementById('login-username').value.trim();
+            const password = document.getElementById('login-password').value.trim();
+            
+            if (appData.users[username] && appData.users[username].password === password) {
+                currentUser = username;
+                currentView = 'inventory';
+                render();
+            } else {
+                showAlert('خطأ', 'اسم المستخدم أو كلمة السر غير صحيح', 'error');
+            }
+        }
+
+        function renderMainScreen() {
+            const isAdmin = appData.users[currentUser]?.role === 'admin';
+            
+            app.innerHTML = `
+                <div class="min-h-screen fade-in">
+                    <!-- Header -->
+                    <header class="bg-white/10 backdrop-blur-md border-b border-white/20 sticky top-0 z-40 safe-area-top">
+                        <div class="container mx-auto px-4 py-3">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-lg">
+                                        <span class="text-2xl">📦</span>
+                                    </div>
+                                    <h1 class="text-xl font-bold text-white">المخزن</h1>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-white/80 text-sm hidden sm:inline">👤 ${currentUser}</span>
+                                    <button onclick="logout()" class="px-3 py-2 bg-white/20 hover:bg-white/30 text-white rounded-lg transition text-sm touch-feedback">
+                                        🚪 خروج
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </header>
+
+                    <!-- Top Navigation (Desktop) -->
+                    <nav class="bg-white/5 border-b border-white/10 top-nav">
+                        <div class="container mx-auto px-4">
+                            <div class="flex gap-1 overflow-x-auto py-2 scrollbar-hide">
+                                <button onclick="switchView('add')" 
+                                    class="nav-btn ${currentView === 'add' ? 'bg-white text-purple-700' : 'bg-white/20 text-white'} px-4 py-2 rounded-lg font-semibold whitespace-nowrap transition hover:bg-white hover:text-purple-700 touch-feedback">
+                                    ➕ إضافة
+                                </button>
+                                <button onclick="switchView('deduct')" 
+                                    class="nav-btn ${currentView === 'deduct' ? 'bg-white text-purple-700' : 'bg-white/20 text-white'} px-4 py-2 rounded-lg font-semibold whitespace-nowrap transition hover:bg-white hover:text-purple-700 touch-feedback">
+                                    ➖ خصم
+                                </button>
+                                <button onclick="switchView('inventory')" 
+                                    class="nav-btn ${currentView === 'inventory' ? 'bg-white text-purple-700' : 'bg-white/20 text-white'} px-4 py-2 rounded-lg font-semibold whitespace-nowrap transition hover:bg-white hover:text-purple-700 touch-feedback">
+                                    📊 الرصيد
+                                </button>
+                                <button onclick="switchView('log')" 
+                                    class="nav-btn ${currentView === 'log' ? 'bg-white text-purple-700' : 'bg-white/20 text-white'} px-4 py-2 rounded-lg font-semibold whitespace-nowrap transition hover:bg-white hover:text-purple-700 touch-feedback">
+                                    📝 السجل
+                                </button>
+                                ${isAdmin ? `
+                                <button onclick="switchView('users')" 
+                                    class="nav-btn ${currentView === 'users' ? 'bg-white text-purple-700' : 'bg-white/20 text-white'} px-4 py-2 rounded-lg font-semibold whitespace-nowrap transition hover:bg-white hover:text-purple-700 touch-feedback">
+                                    👤 المستخدمين
+                                </button>
+                                <button onclick="switchView('database')" 
+                                    class="nav-btn ${currentView === 'database' ? 'bg-white text-purple-700' : 'bg-white/20 text-white'} px-4 py-2 rounded-lg font-semibold whitespace-nowrap transition hover:bg-white hover:text-purple-700 touch-feedback">
+                                    🗄️ قاعدة البيانات
+                                </button>
+                                ` : ''}
+                            </div>
+                        </div>
+                    </nav>
+
+                    <!-- Content -->
+                    <main class="container mx-auto px-4 py-6 main-content" id="main-content">
+                    </main>
+                    
+                    <!-- Bottom Navigation (Mobile) -->
+                    <nav class="bottom-nav safe-area-bottom">
+                        <button onclick="switchView('inventory')" 
+                            class="flex-1 flex flex-col items-center py-1 touch-feedback ${currentView === 'inventory' ? 'text-purple-700' : 'text-gray-500'}">
+                            <span class="text-xl">📊</span>
+                            <span class="text-xs mt-1">الرصيد</span>
+                        </button>
+                        <button onclick="switchView('add')" 
+                            class="flex-1 flex flex-col items-center py-1 touch-feedback ${currentView === 'add' ? 'text-purple-700' : 'text-gray-500'}">
+                            <span class="text-xl">➕</span>
+                            <span class="text-xs mt-1">إضافة</span>
+                        </button>
+                        <button onclick="switchView('deduct')" 
+                            class="flex-1 flex flex-col items-center py-1 touch-feedback ${currentView === 'deduct' ? 'text-purple-700' : 'text-gray-500'}">
+                            <span class="text-xl">➖</span>
+                            <span class="text-xs mt-1">خصم</span>
+                        </button>
+                        <button onclick="switchView('log')" 
+                            class="flex-1 flex flex-col items-center py-1 touch-feedback ${currentView === 'log' ? 'text-purple-700' : 'text-gray-500'}">
+                            <span class="text-xl">📝</span>
+                            <span class="text-xs mt-1">السجل</span>
+                        </button>
+                        ${isAdmin ? `
+                        <button onclick="switchView('users')" 
+                            class="flex-1 flex flex-col items-center py-1 touch-feedback ${currentView === 'users' ? 'text-purple-700' : 'text-gray-500'}">
+                            <span class="text-xl">👤</span>
+                            <span class="text-xs mt-1">المستخدمين</span>
+                        </button>
+                        <button onclick="switchView('database')" 
+                            class="flex-1 flex flex-col items-center py-1 touch-feedback ${currentView === 'database' ? 'text-purple-700' : 'text-gray-500'}">
+                            <span class="text-xl">🗄️</span>
+                            <span class="text-xs mt-1">قاعدة البيانات</span>
+                        </button>
+                        ` : ''}
+                    </nav>
+                </div>
+                
+                <!-- Modal Container -->
+                <div id="modal-container"></div>
+            `;
+            
+            renderCurrentView();
+        }
+
+        function switchView(view) {
+            currentView = view;
+            renderMainScreen(); // Re-render to update both navigations
+        }
+
+        function renderCurrentView() {
+            const content = document.getElementById('main-content');
+            switch(currentView) {
+                case 'inventory': renderInventory(content); break;
+                case 'add': renderAddItem(content); break;
+                case 'deduct': renderDeductItem(content); break;
+                case 'log': renderLog(content); break;
+                case 'users': renderUsers(content); break;
+                case 'database': renderDatabase(content); break;
+            }
+        }
+
+        function logout() {
+            saveData(appData);
+            currentUser = null;
+            render();
+        }
+
+        // ==================== Inventory View ====================
+        function renderInventory(container) {
+            const items = Object.keys(appData.inventory);
+            
+            container.innerHTML = `
+                <div class="glass-card rounded-2xl shadow-xl p-6 fade-in">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+                        <h2 class="text-2xl font-bold text-purple-800">📊 الرصيد الحالي</h2>
+                        <div class="w-full sm:w-auto">
+                            <select id="inventory-filter" onchange="filterInventory()" 
+                                class="w-full px-4 py-2 rounded-lg border-2 border-purple-200 focus:border-purple-500 focus:outline-none">
+                                <option value="all">الكل</option>
+                                ${items.map(item => `<option value="${item}">${item}</option>`).join('')}
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="overflow-x-auto rounded-xl border border-purple-100">
+                        <table class="w-full">
+                            <thead class="bg-purple-700 text-white">
+                                <tr>
+                                    <th class="px-4 py-3 text-right">الصنف</th>
+                                    <th class="px-4 py-3 text-center">العدد</th>
+                                    <th class="px-4 py-3 text-center">الطول</th>
+                                    <th class="px-4 py-3 text-center">الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="inventory-table">
+                                ${renderInventoryRows(items)}
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    ${items.length === 0 ? `
+                        <div class="text-center py-12 text-gray-500">
+                            <span class="text-5xl block mb-4">📭</span>
+                            <p>لا توجد أصناف في المخزن</p>
+                            <button onclick="switchView('add')" class="mt-4 px-6 py-2 bg-purple-700 text-white rounded-lg">
+                                ➕ إضافة صنف جديد
+                            </button>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+        }
+
+        function renderInventoryRows(items) {
+            return items.map((item, idx) => {
+                const info = appData.inventory[item];
+                const qty = info.type === 'طول' ? '-' : (info.quantity || 0);
+                const length = info.type === 'عدد' ? '-' : (info.length || 0);
+                return `
+                    <tr class="table-row border-b border-purple-100 hover:bg-purple-50 transition">
+                        <td class="px-4 py-3 font-semibold">${item}</td>
+                        <td class="px-4 py-3 text-center">${qty}</td>
+                        <td class="px-4 py-3 text-center">${length}</td>
+                        <td class="px-4 py-3 text-center">
+                            <button onclick="deleteItem('${item}')" class="text-red-500 hover:text-red-700 px-2">🗑️</button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function filterInventory() {
+            const filter = document.getElementById('inventory-filter').value;
+            const items = filter === 'all' 
+                ? Object.keys(appData.inventory) 
+                : [filter];
+            document.getElementById('inventory-table').innerHTML = renderInventoryRows(items.filter(i => appData.inventory[i]));
+        }
+
+        function deleteItem(itemName) {
+            if (confirm(`هل تريد حذف "${itemName}" من المخزن؟`)) {
+                delete appData.inventory[itemName];
+                saveData(appData);
+                renderInventory(document.getElementById('main-content'));
+            }
+        }
+
+        // ==================== Add Item View ====================
+        function renderAddItem(container) {
+            const items = Object.keys(appData.inventory);
+            
+            container.innerHTML = `
+                <div class="glass-card rounded-2xl shadow-xl p-6 max-w-lg mx-auto fade-in">
+                    <h2 class="text-2xl font-bold text-purple-800 mb-6 text-center">➕ إضافة صنف</h2>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">اسم الصنف</label>
+                            <input type="text" id="add-item-name" list="items-list"
+                                class="w-full px-4 py-3 rounded-xl border-2 border-purple-200 focus:border-purple-500 focus:outline-none"
+                                placeholder="اختر صنف موجود أو اكتب جديد">
+                            <datalist id="items-list">
+                                ${items.map(i => `<option value="${i}">`).join('')}
+                            </datalist>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">نوع الصنف</label>
+                            <select id="add-item-type" 
+                                class="w-full px-4 py-3 rounded-xl border-2 border-purple-200 focus:border-purple-500 focus:outline-none">
+                                <option value="عدد">عدد</option>
+                                <option value="طول">طول</option>
+                                <option value="عدد+طول">عدد + طول</option>
+                            </select>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">العدد</label>
+                                <input type="number" id="add-item-qty" 
+                                    class="w-full px-4 py-3 rounded-xl border-2 border-purple-200 focus:border-purple-500 focus:outline-none"
+                                    placeholder="0" value="0">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">الطول</label>
+                                <input type="number" id="add-item-length" 
+                                    class="w-full px-4 py-3 rounded-xl border-2 border-purple-200 focus:border-purple-500 focus:outline-none"
+                                    placeholder="0" value="0">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">التاريخ</label>
+                            <input type="date" id="add-item-date" 
+                                class="w-full px-4 py-3 rounded-xl border-2 border-purple-200 focus:border-purple-500 focus:outline-none"
+                                value="${new Date().toISOString().split('T')[0]}">
+                        </div>
+                        
+                        <button onclick="performAddItem()" 
+                            class="w-full py-3 bg-purple-700 text-white rounded-xl font-bold text-lg hover:bg-purple-800 transition shadow-lg">
+                            ✅ حفظ
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function performAddItem() {
+            const item = document.getElementById('add-item-name').value.trim();
+            const type = document.getElementById('add-item-type').value;
+            const qty = parseInt(document.getElementById('add-item-qty').value) || 0;
+            const length = parseInt(document.getElementById('add-item-length').value) || 0;
+            const date = document.getElementById('add-item-date').value || new Date().toISOString().split('T')[0];
+            
+            if (!item) {
+                showAlert('خطأ', '❌ برجاء إدخال اسم الصنف', 'error');
+                return;
+            }
+            
+            if (appData.inventory[item]) {
+                appData.inventory[item].type = type;
+                if (type === 'عدد' || type === 'عدد+طول') {
+                    appData.inventory[item].quantity = (appData.inventory[item].quantity || 0) + qty;
+                }
+                if (type === 'طول' || type === 'عدد+طول') {
+                    appData.inventory[item].length = (appData.inventory[item].length || 0) + length;
+                }
+            } else {
+                appData.inventory[item] = {
+                    quantity: (type === 'عدد' || type === 'عدد+طول') ? qty : 0,
+                    length: (type === 'طول' || type === 'عدد+طول') ? length : 0,
+                    type: type
+                };
+            }
+            
+            appData.log.push({
+                operation: 'إضافة',
+                item: item,
+                quantity: qty,
+                length: length,
+                date: date,
+                reason: '',
+                user: currentUser
+            });
+            
+            saveData(appData);
+            showAlert('تم', '✅ تم إضافة الصنف بنجاح', 'success');
+            switchView('inventory');
+        }
+
+        // ==================== Deduct Item View ====================
+        function renderDeductItem(container) {
+            const items = Object.keys(appData.inventory);
+            
+            container.innerHTML = `
+                <div class="glass-card rounded-2xl shadow-xl p-6 max-w-lg mx-auto fade-in">
+                    <h2 class="text-2xl font-bold text-purple-800 mb-6 text-center">➖ خصم صنف</h2>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">اختر الصنف</label>
+                            <select id="deduct-item-name" onchange="updateDeductInfo()"
+                                class="w-full px-4 py-3 rounded-xl border-2 border-purple-200 focus:border-purple-500 focus:outline-none">
+                                <option value="">-- اختر صنف --</option>
+                                ${items.map(i => `<option value="${i}">${i}</option>`).join('')}
+                            </select>
+                        </div>
+                        
+                        <div id="deduct-info" class="hidden bg-purple-50 rounded-xl p-4">
+                            <p class="text-sm text-gray-600">الرصيد الحالي:</p>
+                            <p id="deduct-current" class="font-bold text-purple-700"></p>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">العدد</label>
+                                <input type="number" id="deduct-item-qty" 
+                                    class="w-full px-4 py-3 rounded-xl border-2 border-purple-200 focus:border-purple-500 focus:outline-none"
+                                    placeholder="0" value="0">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">الطول</label>
+                                <input type="number" id="deduct-item-length" 
+                                    class="w-full px-4 py-3 rounded-xl border-2 border-purple-200 focus:border-purple-500 focus:outline-none"
+                                    placeholder="0" value="0">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">السبب</label>
+                            <input type="text" id="deduct-item-reason" 
+                                class="w-full px-4 py-3 rounded-xl border-2 border-purple-200 focus:border-purple-500 focus:outline-none"
+                                placeholder="سبب الخصم (اختياري)">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">التاريخ</label>
+                            <input type="date" id="deduct-item-date" 
+                                class="w-full px-4 py-3 rounded-xl border-2 border-purple-200 focus:border-purple-500 focus:outline-none"
+                                value="${new Date().toISOString().split('T')[0]}">
+                        </div>
+                        
+                        <button onclick="performDeductItem()" 
+                            class="w-full py-3 bg-red-600 text-white rounded-xl font-bold text-lg hover:bg-red-700 transition shadow-lg">
+                            ➖ خصم
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function updateDeductInfo() {
+            const item = document.getElementById('deduct-item-name').value;
+            const infoDiv = document.getElementById('deduct-info');
+            const currentP = document.getElementById('deduct-current');
+            
+            if (item && appData.inventory[item]) {
+                const info = appData.inventory[item];
+                let text = '';
+                if (info.type === 'عدد' || info.type === 'عدد+طول') {
+                    text += `العدد: ${info.quantity || 0}`;
+                }
+                if (info.type === 'طول' || info.type === 'عدد+طول') {
+                    text += (text ? ' | ' : '') + `الطول: ${info.length || 0}`;
+                }
+                currentP.textContent = text;
+                infoDiv.classList.remove('hidden');
+            } else {
+                infoDiv.classList.add('hidden');
+            }
+        }
+
+        function performDeductItem() {
+            const item = document.getElementById('deduct-item-name').value;
+            const qty = parseInt(document.getElementById('deduct-item-qty').value) || 0;
+            const length = parseInt(document.getElementById('deduct-item-length').value) || 0;
+            const reason = document.getElementById('deduct-item-reason').value.trim();
+            const date = document.getElementById('deduct-item-date').value || new Date().toISOString().split('T')[0];
+            
+            if (!item || !appData.inventory[item]) {
+                showAlert('خطأ', '❌ برجاء اختيار صنف صحيح', 'error');
+                return;
+            }
+            
+            const info = appData.inventory[item];
+            
+            if ((info.type === 'عدد' || info.type === 'عدد+طول') && qty > (info.quantity || 0)) {
+                showAlert('خطأ', '❌ الكمية غير متاحة', 'error');
+                return;
+            }
+            
+            if ((info.type === 'طول' || info.type === 'عدد+طول') && length > (info.length || 0)) {
+                showAlert('خطأ', '❌ الطول غير متاح', 'error');
+                return;
+            }
+            
+            if (info.type === 'عدد' || info.type === 'عدد+طول') {
+                info.quantity = (info.quantity || 0) - qty;
+            }
+            if (info.type === 'طول' || info.type === 'عدد+طول') {
+                info.length = (info.length || 0) - length;
+            }
+            
+            appData.log.push({
+                operation: 'خصم',
+                item: item,
+                quantity: qty,
+                length: length,
+                date: date,
+                reason: reason,
+                user: currentUser
+            });
+            
+            saveData(appData);
+            showAlert('تم', '✅ تم الخصم بنجاح', 'success');
+            switchView('inventory');
+        }
+
+        // ==================== Log View ====================
+        function renderLog(container) {
+            container.innerHTML = `
+                <div class="glass-card rounded-2xl shadow-xl p-6 fade-in">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-2xl font-bold text-purple-800">📝 سجل العمليات</h2>
+                        <button onclick="exportLog()" class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition">
+                            📥 تصدير
+                        </button>
+                    </div>
+                    
+                    <div class="overflow-x-auto rounded-xl border border-purple-100">
+                        <table class="w-full text-sm">
+                            <thead class="bg-purple-700 text-white">
+                                <tr>
+                                    <th class="px-3 py-3 text-right">العملية</th>
+                                    <th class="px-3 py-3 text-right">الصنف</th>
+                                    <th class="px-3 py-3 text-center">العدد</th>
+                                    <th class="px-3 py-3 text-center">الطول</th>
+                                    <th class="px-3 py-3 text-center">التاريخ</th>
+                                    <th class="px-3 py-3 text-right">السبب</th>
+                                    <th class="px-3 py-3 text-right">المستخدم</th>
+                                    <th class="px-3 py-3 text-center">تعديل</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${appData.log.map((entry, idx) => `
+                                    <tr class="table-row border-b border-purple-100 hover:bg-purple-50 transition">
+                                        <td class="px-3 py-3">
+                                            <span class="px-2 py-1 rounded-full text-xs font-bold ${entry.operation === 'إضافة' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}">
+                                                ${entry.operation}
+                                            </span>
+                                        </td>
+                                        <td class="px-3 py-3 font-semibold">${entry.item}</td>
+                                        <td class="px-3 py-3 text-center">${entry.quantity || 0}</td>
+                                        <td class="px-3 py-3 text-center">${entry.length || 0}</td>
+                                        <td class="px-3 py-3 text-center">${entry.date}</td>
+                                        <td class="px-3 py-3">${entry.reason || '-'}</td>
+                                        <td class="px-3 py-3">${entry.user}</td>
+                                        <td class="px-3 py-3 text-center">
+                                            <button onclick="editLogEntry(${idx})" class="text-blue-500 hover:text-blue-700">✏️</button>
+                                            <button onclick="deleteLogEntry(${idx})" class="text-red-500 hover:text-red-700 mr-2">🗑️</button>
+                                        </td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    ${appData.log.length === 0 ? `
+                        <div class="text-center py-12 text-gray-500">
+                            <span class="text-5xl block mb-4">📋</span>
+                            <p>لا توجد عمليات في السجل</p>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+        }
+
+        function editLogEntry(idx) {
+            const entry = appData.log[idx];
+            
+            document.getElementById('modal-container').innerHTML = `
+                <div class="fixed inset-0 modal-overlay flex items-center justify-center z-50 p-4">
+                    <div class="glass-card rounded-2xl shadow-2xl p-6 w-full max-w-md fade-in">
+                        <h3 class="text-xl font-bold text-purple-800 mb-4">تعديل السجل</h3>
+                        
+                        <div class="space-y-3">
+                            <div>
+                                <label class="block text-gray-700 text-sm mb-1">العملية</label>
+                                <select id="edit-operation" class="w-full px-3 py-2 rounded-lg border-2 border-purple-200">
+                                    <option value="إضافة" ${entry.operation === 'إضافة' ? 'selected' : ''}>إضافة</option>
+                                    <option value="خصم" ${entry.operation === 'خصم' ? 'selected' : ''}>خصم</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 text-sm mb-1">الصنف</label>
+                                <input type="text" id="edit-item" value="${entry.item}" class="w-full px-3 py-2 rounded-lg border-2 border-purple-200">
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-gray-700 text-sm mb-1">العدد</label>
+                                    <input type="number" id="edit-qty" value="${entry.quantity || 0}" class="w-full px-3 py-2 rounded-lg border-2 border-purple-200">
+                                </div>
+                                <div>
+                                    <label class="block text-gray-700 text-sm mb-1">الطول</label>
+                                    <input type="number" id="edit-length" value="${entry.length || 0}" class="w-full px-3 py-2 rounded-lg border-2 border-purple-200">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 text-sm mb-1">التاريخ</label>
+                                <input type="date" id="edit-date" value="${entry.date}" class="w-full px-3 py-2 rounded-lg border-2 border-purple-200">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 text-sm mb-1">السبب</label>
+                                <input type="text" id="edit-reason" value="${entry.reason || ''}" class="w-full px-3 py-2 rounded-lg border-2 border-purple-200">
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-3 mt-6">
+                            <button onclick="saveLogEdit(${idx})" class="flex-1 py-2 bg-purple-700 text-white rounded-lg font-bold hover:bg-purple-800">
+                                حفظ
+                            </button>
+                            <button onclick="closeModal()" class="flex-1 py-2 bg-gray-300 text-gray-700 rounded-lg font-bold hover:bg-gray-400">
+                                إلغاء
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function saveLogEdit(idx) {
+            appData.log[idx] = {
+                operation: document.getElementById('edit-operation').value,
+                item: document.getElementById('edit-item').value.trim(),
+                quantity: parseInt(document.getElementById('edit-qty').value) || 0,
+                length: parseInt(document.getElementById('edit-length').value) || 0,
+                date: document.getElementById('edit-date').value,
+                reason: document.getElementById('edit-reason').value.trim(),
+                user: appData.log[idx].user
+            };
+            saveData(appData);
+            closeModal();
+            renderLog(document.getElementById('main-content'));
+        }
+
+        function deleteLogEntry(idx) {
+            if (confirm('هل تريد حذف هذا السجل؟')) {
+                appData.log.splice(idx, 1);
+                saveData(appData);
+                renderLog(document.getElementById('main-content'));
+            }
+        }
+
+        function exportLog() {
+            const csv = 'العملية,الصنف,العدد,الطول,التاريخ,السبب,المستخدم\n' + 
+                appData.log.map(e => `${e.operation},${e.item},${e.quantity},${e.length},${e.date},${e.reason},${e.user}`).join('\n');
+            
+            const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = 'almakhzan_log.csv';
+            link.click();
+        }
+
+        // ==================== Users View ====================
+        function renderUsers(container) {
+            const users = Object.entries(appData.users);
+            
+            container.innerHTML = `
+                <div class="glass-card rounded-2xl shadow-xl p-6 fade-in">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-2xl font-bold text-purple-800">👤 إدارة المستخدمين</h2>
+                        <button onclick="showAddUserModal()" class="px-4 py-2 bg-purple-700 text-white rounded-lg hover:bg-purple-800 transition">
+                            ➕ إضافة مستخدم
+                        </button>
+                    </div>
+                    
+                    <div class="overflow-x-auto rounded-xl border border-purple-100">
+                        <table class="w-full">
+                            <thead class="bg-purple-700 text-white">
+                                <tr>
+                                    <th class="px-4 py-3 text-right">اسم المستخدم</th>
+                                    <th class="px-4 py-3 text-right">الإيميل</th>
+                                    <th class="px-4 py-3 text-center">الصلاحية</th>
+                                    <th class="px-4 py-3 text-center">الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${users.map(([uname, info]) => `
+                                    <tr class="table-row border-b border-purple-100 hover:bg-purple-50 transition">
+                                        <td class="px-4 py-3 font-semibold">${uname}</td>
+                                        <td class="px-4 py-3">${info.email || '-'}</td>
+                                        <td class="px-4 py-3 text-center">
+                                            <span class="px-3 py-1 rounded-full text-xs font-bold ${info.role === 'admin' ? 'bg-purple-100 text-purple-700' : 'bg-gray-100 text-gray-700'}">
+                                                ${info.role === 'admin' ? 'مدير' : 'مشاهد'}
+                                            </span>
+                                        </td>
+                                        <td class="px-4 py-3 text-center">
+                                            <button onclick="showEditUserModal('${uname}')" class="text-blue-500 hover:text-blue-700 px-1">✏️</button>
+                                            ${uname !== DEFAULT_USERNAME ? `
+                                                <button onclick="deleteUser('${uname}')" class="text-red-500 hover:text-red-700 px-1">🗑️</button>
+                                            ` : ''}
+                                        </td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+        }
+
+        function showAddUserModal() {
+            document.getElementById('modal-container').innerHTML = `
+                <div class="fixed inset-0 modal-overlay flex items-center justify-center z-50 p-4">
+                    <div class="glass-card rounded-2xl shadow-2xl p-6 w-full max-w-md fade-in">
+                        <h3 class="text-xl font-bold text-purple-800 mb-4">إضافة مستخدم جديد</h3>
+                        
+                        <div class="space-y-3">
+                            <div>
+                                <label class="block text-gray-700 text-sm mb-1">اسم المستخدم</label>
+                                <input type="text" id="new-username" class="w-full px-3 py-2 rounded-lg border-2 border-purple-200">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 text-sm mb-1">الإيميل</label>
+                                <input type="email" id="new-email" class="w-full px-3 py-2 rounded-lg border-2 border-purple-200">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 text-sm mb-1">كلمة السر</label>
+                                <input type="password" id="new-password" class="w-full px-3 py-2 rounded-lg border-2 border-purple-200">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 text-sm mb-1">الصلاحية</label>
+                                <select id="new-role" class="w-full px-3 py-2 rounded-lg border-2 border-purple-200">
+                                    <option value="viewer">مشاهد</option>
+                                    <option value="admin">مدير</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-3 mt-6">
+                            <button onclick="saveNewUser()" class="flex-1 py-2 bg-purple-700 text-white rounded-lg font-bold hover:bg-purple-800">
+                                حفظ
+                            </button>
+                            <button onclick="closeModal()" class="flex-1 py-2 bg-gray-300 text-gray-700 rounded-lg font-bold hover:bg-gray-400">
+                                إلغاء
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function saveNewUser() {
+            const username = document.getElementById('new-username').value.trim();
+            const email = document.getElementById('new-email').value.trim();
+            const password = document.getElementById('new-password').value;
+            const role = document.getElementById('new-role').value;
+            
+            if (!username) {
+                showAlert('خطأ', 'ادخل اسم مستخدم', 'error');
+                return;
+            }
+            if (appData.users[username]) {
+                showAlert('خطأ', 'اسم المستخدم موجود', 'error');
+                return;
+            }
+            
+            appData.users[username] = { password, email, role };
+            saveData(appData);
+            closeModal();
+            renderUsers(document.getElementById('main-content'));
+        }
+
+        function showEditUserModal(uname) {
+            const info = appData.users[uname];
+            
+            document.getElementById('modal-container').innerHTML = `
+                <div class="fixed inset-0 modal-overlay flex items-center justify-center z-50 p-4">
+                    <div class="glass-card rounded-2xl shadow-2xl p-6 w-full max-w-md fade-in">
+                        <h3 class="text-xl font-bold text-purple-800 mb-4">تعديل مستخدم</h3>
+                        
+                        <div class="space-y-3">
+                            <div>
+                                <label class="block text-gray-700 text-sm mb-1">اسم المستخدم</label>
+                                <input type="text" id="edit-username" value="${uname}" 
+                                    class="w-full px-3 py-2 rounded-lg border-2 border-purple-200 ${uname === DEFAULT_USERNAME ? 'bg-gray-100' : ''}"
+                                    ${uname === DEFAULT_USERNAME ? 'readonly' : ''}>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 text-sm mb-1">الإيميل</label>
+                                <input type="email" id="edit-email" value="${info.email || ''}" class="w-full px-3 py-2 rounded-lg border-2 border-purple-200">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 text-sm mb-1">كلمة السر</label>
+                                <input type="password" id="edit-password" value="${info.password || ''}" class="w-full px-3 py-2 rounded-lg border-2 border-purple-200">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 text-sm mb-1">الصلاحية</label>
+                                <select id="edit-role" class="w-full px-3 py-2 rounded-lg border-2 border-purple-200">
+                                    <option value="viewer" ${info.role === 'viewer' ? 'selected' : ''}>مشاهد</option>
+                                    <option value="admin" ${info.role === 'admin' ? 'selected' : ''}>مدير</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-3 mt-6">
+                            <button onclick="saveEditUser('${uname}')" class="flex-1 py-2 bg-purple-700 text-white rounded-lg font-bold hover:bg-purple-800">
+                                حفظ
+                            </button>
+                            <button onclick="closeModal()" class="flex-1 py-2 bg-gray-300 text-gray-700 rounded-lg font-bold hover:bg-gray-400">
+                                إلغاء
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function saveEditUser(oldUname) {
+            const newUname = document.getElementById('edit-username').value.trim();
+            const email = document.getElementById('edit-email').value.trim();
+            const password = document.getElementById('edit-password').value;
+            const role = document.getElementById('edit-role').value;
+            
+            if (!newUname) {
+                showAlert('خطأ', 'اسم المستخدم مطلوب', 'error');
+                return;
+            }
+            
+            if (oldUname !== newUname && newUname !== oldUname) {
+                if (appData.users[newUname]) {
+                    showAlert('خطأ', 'اسم المستخدم الجديد موجود بالفعل', 'error');
+                    return;
+                }
+                delete appData.users[oldUname];
+            }
+            
+            appData.users[newUname] = { password, email, role };
+            saveData(appData);
+            closeModal();
+            renderUsers(document.getElementById('main-content'));
+        }
+
+        function deleteUser(uname) {
+            if (uname === DEFAULT_USERNAME) {
+                showAlert('خطأ', 'لا يمكن حذف المستخدم الرئيسي', 'error');
+                return;
+            }
+            if (confirm(`هل تريد حذف المستخدم "${uname}"؟`)) {
+                delete appData.users[uname];
+                saveData(appData);
+                renderUsers(document.getElementById('main-content'));
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('modal-container').innerHTML = '';
+        }
+
+        // ==================== Database Management View ====================
+        function renderDatabase(container) {
+            const dataStr = JSON.stringify(appData, null, 2);
+            const dataSize = new Blob([dataStr]).size;
+            const dataSizeKB = (dataSize / 1024).toFixed(2);
+            
+            container.innerHTML = `
+                <div class="glass-card rounded-2xl shadow-xl p-6 fade-in">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+                        <h2 class="text-2xl font-bold text-purple-800">🗄️ إدارة قاعدة البيانات</h2>
+                        <div class="text-sm text-gray-600">
+                            📊 حجم البيانات: <span class="font-bold">${dataSizeKB} KB</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Stats -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
+                        <div class="bg-purple-100 rounded-xl p-4 text-center">
+                            <div class="text-3xl mb-2">👤</div>
+                            <div class="text-2xl font-bold text-purple-800">${Object.keys(appData.users).length}</div>
+                            <div class="text-sm text-purple-600">مستخدمين</div>
+                        </div>
+                        <div class="bg-green-100 rounded-xl p-4 text-center">
+                            <div class="text-3xl mb-2">📦</div>
+                            <div class="text-2xl font-bold text-green-800">${Object.keys(appData.inventory).length}</div>
+                            <div class="text-sm text-green-600">أصناف</div>
+                        </div>
+                        <div class="bg-blue-100 rounded-xl p-4 text-center">
+                            <div class="text-3xl mb-2">📝</div>
+                            <div class="text-2xl font-bold text-blue-800">${appData.log.length}</div>
+                            <div class="text-sm text-blue-600">عمليات</div>
+                        </div>
+                        <div class="bg-orange-100 rounded-xl p-4 text-center">
+                            <div class="text-3xl mb-2">💾</div>
+                            <div class="text-2xl font-bold text-orange-800">${dataSizeKB}</div>
+                            <div class="text-sm text-orange-600">كيلوبايت</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Action Buttons -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+                        <button onclick="exportDatabase()" class="flex items-center justify-center gap-2 px-4 py-3 bg-green-600 text-white rounded-xl font-bold hover:bg-green-700 transition touch-feedback">
+                            📥 تصدير البيانات
+                        </button>
+                        <button onclick="importDatabase()" class="flex items-center justify-center gap-2 px-4 py-3 bg-blue-600 text-white rounded-xl font-bold hover:bg-blue-700 transition touch-feedback">
+                            📤 استيراد البيانات
+                        </button>
+                        <button onclick="clearAllData()" class="flex items-center justify-center gap-2 px-4 py-3 bg-red-600 text-white rounded-xl font-bold hover:bg-red-700 transition touch-feedback">
+                            🗑️ مسح الكل
+                        </button>
+                        <button onclick="resetToDefault()" class="flex items-center justify-center gap-2 px-4 py-3 bg-orange-600 text-white rounded-xl font-bold hover:bg-orange-700 transition touch-feedback">
+                            🔄 إعادة تعيين
+                        </button>
+                    </div>
+                    
+                    <!-- Data Editor -->
+                    <div class="mb-4">
+                        <div class="flex justify-between items-center mb-2">
+                            <label class="block text-gray-700 font-semibold">📝 تعديل البيانات (JSON)</label>
+                            <button onclick="formatJson()" class="text-sm px-3 py-1 bg-purple-200 text-purple-700 rounded-lg hover:bg-purple-300">
+                                تنسيق JSON
+                            </button>
+                        </div>
+                        <textarea id="database-editor" 
+                            class="w-full h-64 px-4 py-3 rounded-xl border-2 border-purple-200 focus:border-purple-500 focus:outline-none font-mono text-sm"
+                            dir="ltr" style="text-align: left;">${escapeHtml(dataStr)}</textarea>
+                    </div>
+                    
+                    <button onclick="saveEditedDatabase()" 
+                        class="w-full py-3 bg-purple-700 text-white rounded-xl font-bold text-lg hover:bg-purple-800 transition shadow-lg touch-feedback">
+                        💾 حفظ التغييرات
+                    </button>
+                    
+                    <!-- Browser Instructions -->
+                    <div class="mt-6 p-4 bg-yellow-50 rounded-xl border border-yellow-200">
+                        <h3 class="font-bold text-yellow-800 mb-2">💡 طريقة الوصول للبيانات من المتصفح:</h3>
+                        <ol class="text-sm text-yellow-700 space-y-1 list-decimal list-inside">
+                            <li>اضغط <kbd class="px-2 py-1 bg-yellow-200 rounded">F12</kbd> لفتح أدوات المطور</li>
+                            <li>اذهب إلى تبويب <strong>Application</strong> (أو Storage)</li>
+                            <li>من القائمة الجانبية اختر <strong>Local Storage</strong></li>
+                            <li>اضغط على عنوان الموقع</li>
+                            <li>ستجد المفتاح <code class="px-2 py-1 bg-yellow-200 rounded">almakhzan_data</code></li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <!-- Hidden file input for import -->
+                <input type="file" id="import-file" accept=".json" style="display:none" onchange="handleFileImport(event)">
+            `;
+        }
+        
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+        
+        function exportDatabase() {
+            const dataStr = JSON.stringify(appData, null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `almakhzan_backup_${new Date().toISOString().split('T')[0]}.json`;
+            link.click();
+            URL.revokeObjectURL(url);
+            showAlert('تم', '✅ تم تصدير البيانات بنجاح', 'success');
+        }
+        
+        function importDatabase() {
+            document.getElementById('import-file').click();
+        }
+        
+        function handleFileImport(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const importedData = JSON.parse(e.target.result);
+                    
+                    // Validate structure
+                    if (!importedData.users || !importedData.inventory || !importedData.log) {
+                        throw new Error('Invalid data structure');
+                    }
+                    
+                    // Ensure default user exists
+                    if (!importedData.users[DEFAULT_USERNAME]) {
+                        importedData.users[DEFAULT_USERNAME] = {
+                            password: DEFAULT_PASSWORD,
+                            email: DEFAULT_EMAIL,
+                            role: 'admin'
+                        };
+                    }
+                    
+                    if (confirm('هل تريد استبدال جميع البيانات الحالية بالبيانات المستوردة؟')) {
+                        appData = importedData;
+                        saveData(appData);
+                        showAlert('تم', '✅ تم استيراد البيانات بنجاح', 'success');
+                        renderDatabase(document.getElementById('main-content'));
+                    }
+                } catch (error) {
+                    showAlert('خطأ', '❌ ملف غير صالح أو تالف', 'error');
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = ''; // Reset file input
+        }
+        
+        function clearAllData() {
+            if (confirm('⚠️ هل أنت متأكد من مسح جميع البيانات؟\n\nسيتم حذف جميع الأصناف والسجلات!')) {
+                if (confirm('⚠️ تأكيد نهائي: سيتم مسح كل شيء ما عدا المستخدمين!')) {
+                    appData.inventory = {};
+                    appData.log = [];
+                    saveData(appData);
+                    showAlert('تم', '✅ تم مسح البيانات', 'success');
+                    renderDatabase(document.getElementById('main-content'));
+                }
+            }
+        }
+        
+        function resetToDefault() {
+            if (confirm('⚠️ هل تريد إعادة تعيين كل شيء للإعدادات الافتراضية؟\n\nسيتم حذف جميع البيانات بما فيها المستخدمين!')) {
+                if (confirm('⚠️ تأكيد نهائي: سيتم مسح كل شيء!')) {
+                    appData = makeDefaultData();
+                    saveData(appData);
+                    showAlert('تم', '✅ تم إعادة التعيين', 'success');
+                    logout();
+                }
+            }
+        }
+        
+        function formatJson() {
+            const editor = document.getElementById('database-editor');
+            try {
+                const parsed = JSON.parse(editor.value);
+                editor.value = JSON.stringify(parsed, null, 2);
+            } catch (error) {
+                showAlert('خطأ', '❌ JSON غير صالح', 'error');
+            }
+        }
+        
+        function saveEditedDatabase() {
+            const editor = document.getElementById('database-editor');
+            try {
+                const newData = JSON.parse(editor.value);
+                
+                // Validate structure
+                if (!newData.users || typeof newData.users !== 'object') {
+                    throw new Error('Missing users object');
+                }
+                if (!newData.inventory || typeof newData.inventory !== 'object') {
+                    throw new Error('Missing inventory object');
+                }
+                if (!newData.log || !Array.isArray(newData.log)) {
+                    throw new Error('Missing log array');
+                }
+                
+                // Ensure default user exists
+                if (!newData.users[DEFAULT_USERNAME]) {
+                    newData.users[DEFAULT_USERNAME] = {
+                        password: DEFAULT_PASSWORD,
+                        email: DEFAULT_EMAIL,
+                        role: 'admin'
+                    };
+                }
+                
+                appData = newData;
+                saveData(appData);
+                showAlert('تم', '✅ تم حفظ التغييرات بنجاح', 'success');
+                renderDatabase(document.getElementById('main-content'));
+            } catch (error) {
+                showAlert('خطأ', '❌ JSON غير صالح: ' + error.message, 'error');
+            }
+        }
+
+        // ==================== Alert System ====================
+        function showAlert(title, message, type = 'info') {
+            const colors = {
+                success: 'bg-green-500',
+                error: 'bg-red-500',
+                info: 'bg-blue-500'
+            };
+            
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `fixed top-4 left-1/2 transform -translate-x-1/2 z-50 ${colors[type]} text-white px-6 py-3 rounded-xl shadow-lg fade-in`;
+            alertDiv.innerHTML = `<strong>${title}:</strong> ${message}`;
+            document.body.appendChild(alertDiv);
+            
+            setTimeout(() => {
+                alertDiv.style.opacity = '0';
+                alertDiv.style.transition = 'opacity 0.3s';
+                setTimeout(() => alertDiv.remove(), 300);
+            }, 3000);
+        }
+
+        // ==================== Initialize ====================
+        saveData(appData);
+        
+        // ==================== PWA Features ====================
+        
+        // Service Worker Registration (inline for single file)
+        if ('serviceWorker' in navigator) {
+            const swCode = `
+                const CACHE_NAME = 'almakhzan-v1';
+                const urlsToCache = ['/'];
+                
+                self.addEventListener('install', event => {
+                    event.waitUntil(
+                        caches.open(CACHE_NAME).then(cache => cache.addAll(urlsToCache))
+                    );
+                });
+                
+                self.addEventListener('fetch', event => {
+                    event.respondWith(
+                        caches.match(event.request).then(response => {
+                            return response || fetch(event.request).catch(() => {
+                                return new Response('Offline');
+                            });
+                        })
+                    );
+                });
+            `;
+            
+            const blob = new Blob([swCode], { type: 'application/javascript' });
+            const swUrl = URL.createObjectURL(blob);
+            
+            navigator.serviceWorker.register(swUrl).catch(err => {
+                console.log('SW registration failed:', err);
+            });
+        }
+        
+        // PWA Install Prompt
+        let deferredPrompt;
+        
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            
+            // Show install banner after 3 seconds if not installed
+            setTimeout(() => {
+                if (deferredPrompt && !localStorage.getItem('pwa_install_dismissed')) {
+                    document.getElementById('install-banner').classList.add('show');
+                }
+            }, 3000);
+        });
+        
+        function installPWA() {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then((choiceResult) => {
+                    if (choiceResult.outcome === 'accepted') {
+                        showAlert('تم', '✅ تم تثبيت التطبيق بنجاح!', 'success');
+                    }
+                    deferredPrompt = null;
+                    document.getElementById('install-banner').classList.remove('show');
+                });
+            }
+        }
+        
+        function dismissInstall() {
+            document.getElementById('install-banner').classList.remove('show');
+            localStorage.setItem('pwa_install_dismissed', 'true');
+        }
+        
+        // Offline/Online detection
+        function updateOnlineStatus() {
+            const banner = document.getElementById('offline-banner');
+            if (!navigator.onLine) {
+                banner.classList.add('show');
+            } else {
+                banner.classList.remove('show');
+            }
+        }
+        
+        window.addEventListener('online', updateOnlineStatus);
+        window.addEventListener('offline', updateOnlineStatus);
+        updateOnlineStatus();
+        
+        // Splash Screen
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('splash').classList.add('hide');
+            }, 1500);
+        });
+        
+        // Pull to Refresh (mobile)
+        let touchStartY = 0;
+        let touchEndY = 0;
+        
+        document.addEventListener('touchstart', (e) => {
+            touchStartY = e.touches[0].clientY;
+        }, { passive: true });
+        
+        document.addEventListener('touchmove', (e) => {
+            touchEndY = e.touches[0].clientY;
+            const pullDistance = touchEndY - touchStartY;
+            
+            if (window.scrollY === 0 && pullDistance > 50) {
+                document.getElementById('pull-indicator').classList.add('show');
+            }
+        }, { passive: true });
+        
+        document.addEventListener('touchend', () => {
+            const pullDistance = touchEndY - touchStartY;
+            const indicator = document.getElementById('pull-indicator');
+            
+            if (window.scrollY === 0 && pullDistance > 100) {
+                indicator.innerHTML = '🔄 جاري التحديث...';
+                setTimeout(() => {
+                    location.reload();
+                }, 500);
+            } else {
+                indicator.classList.remove('show');
+            }
+            
+            touchStartY = 0;
+            touchEndY = 0;
+        });
+        
+        // Prevent zoom on double tap (iOS)
+        let lastTouchEnd = 0;
+        document.addEventListener('touchend', (e) => {
+            const now = Date.now();
+            if (now - lastTouchEnd <= 300) {
+                e.preventDefault();
+            }
+            lastTouchEnd = now;
+        }, false);
+        
+        // Vibration feedback for buttons (if supported)
+        document.addEventListener('click', (e) => {
+            if (e.target.tagName === 'BUTTON' && navigator.vibrate) {
+                navigator.vibrate(10);
+            }
+        });
+        
+        // Initialize app
+        render();
+    </script>
+</body>
+</html>
